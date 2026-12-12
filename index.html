@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Too Much Power Group (2MP): cartelera, rankings, roster y resultados del club.">
-<meta name="theme-color" content="#070709">
+<meta name="theme-color" content="#0a0a09">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2MP · Too Much Power Group">
 <meta property="og:description" content="Sé el estándar. Hunt or be Hunted.">
@@ -1572,6 +1572,110 @@ html:not(.fx-paused) .d9[open] .d9-st{animation:d9S .25s ease-out .15s both}}
 .join b{font:400 36px/1 var(--f-display);letter-spacing:.06em;color:var(--ink)}
 .join-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:10px;border-radius:var(--r-sm);background:var(--gold);color:var(--void);font:700 14px var(--f-ui)}
 </style>
+<style id="2mp-v2">
+/* ===== 2MP v2 · Oro forjado sobre obsidiana (mejoras 1-5) ===== */
+@property --sx{syntax:"<number>";inherits:true;initial-value:.55}
+:root{--void:#0a0a09;--void-2:#121210;--void-3:#1a1915;--s-inset:#060605;--s-base:#121210;--s-raised:#1a1915;--ink:#f4efe4;--hair:rgba(244,239,228,.08);--hair-top:rgba(244,239,228,.14);--gold-spec:#fff3c4;--gold-mid:#a67f2f;--gold-shadow:#4a3814;--amber:#a67f2f;--mtl:linear-gradient(180deg,#fff3c4 0%,#f2d68a 24%,#d4a94e 52%,#a67f2f 76%,#8a6a25 100%);--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E")}
+.rank-tab[data-cat].active{background:var(--gold);border-color:var(--gold);color:var(--void)}
+.whatsapp-box{background:linear-gradient(145deg,rgba(212,169,78,.12),rgba(212,169,78,.04));border-color:rgba(212,169,78,.3)}
+.whatsapp-box:hover{border-color:rgba(242,214,138,.6);box-shadow:0 20px 50px -20px rgba(212,169,78,.5)}
+.whatsapp-box::before{background-image:linear-gradient(90deg,transparent 30%,rgba(242,214,138,.14) 50%,transparent 70%)!important}
+/* 4 · vidrio ahumado */
+.nav{background-image:var(--noise);background-color:rgba(10,10,9,.55);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border-bottom:1px solid rgba(212,169,78,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:padding var(--d-fast) var(--e-out),background-color .3s var(--e-out)}
+.nav.shrink{background-color:rgba(10,10,9,.88)}
+.settings-menu{background-image:var(--noise),linear-gradient(180deg,rgba(26,25,21,.98),rgba(10,10,9,.99));border-color:rgba(212,169,78,.22);box-shadow:inset 0 1px 0 var(--hair-top),0 30px 70px -25px rgba(0,0,0,.9)}
+.modal{background:rgba(10,10,9,.88)}
+.modal-box{background-color:var(--void-2);background-image:var(--noise);box-shadow:inset 0 1px 0 var(--hair-top),inset 0 -1px 0 rgba(212,169,78,.12),0 30px 70px -25px rgba(0,0,0,.9)}
+/* 5 · capítulos editoriales */
+main{counter-reset:ch}
+.section-head{position:relative}
+.section-head>div{position:relative}
+.section-title:not(.sub){counter-increment:ch}
+.section-title:not(.sub)::before{content:counter(ch,decimal-leading-zero) " / 05";display:block;font:700 12px var(--f-mono);letter-spacing:.18em;color:var(--gold);margin-bottom:10px}
+.section-title:not(.sub)::after{content:counter(ch,decimal-leading-zero);position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:20px;font:400 clamp(72px,11vw,150px)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(212,169,78,.2);pointer-events:none;white-space:nowrap}
+.section-head::after{content:"";position:absolute;left:0;right:0;bottom:-16px;height:1px;background:linear-gradient(90deg,var(--gold),rgba(212,169,78,.15) 60%,transparent);transform-origin:left}
+@keyframes chLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@supports (animation-timeline:view()){.section-head::after{animation:chLine linear both;animation-timeline:view();animation-range:entry 0% cover 35%}}
+@media (max-width:700px){.section-title:not(.sub)::after{display:none}}
+@media (prefers-reduced-motion:reduce){.section-head::after{animation:none!important}}
+.fx-paused .section-head::after{animation:none!important}
+/* 1 · logo-placa forjada */
+.hero .hero-logo{aspect-ratio:1372/390;filter:none;position:relative}
+.plate{position:absolute;inset:0;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .25s var(--e-out)}
+.plate>*{position:absolute;inset:0;width:100%;height:100%}
+.plate .pl-shadow{fill:#000;opacity:.55;filter:blur(14px);transform:translate3d(0,18px,-30px)}
+.plate .pl-face{fill:url(#plGold);stroke:rgba(255,243,196,.4);stroke-width:3}
+.plate .pl-sheen{background:linear-gradient(105deg,transparent 42%,rgba(255,243,196,.9) 50%,transparent 58%) calc(var(--sx) * 100%) 0/260% 100% no-repeat;mix-blend-mode:screen;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22191%20425%201372%20390%22%3E%3Cpath%20d%3D%22M221%2C425%20L487%2C425%20A112%2C112%200%200%201%20599%2C537%20L599%2C563%20A112%2C112%200%200%201%20487%2C675%20L349%2C675%20L349%2C703%20L500%2C703%20L569%2C815%20L191%2C815%20L191%2C677%20A112%2C112%200%200%201%20303%2C565%20L441%2C565%20L441%2C537%20L290%2C537%20Z%22%2F%3E%3Cpath%20d%3D%22M629%2C425%20L815%2C425%20L877%2C493%20L939%2C425%20L1125%2C425%20L1125%2C815%20L953%2C815%20L953%2C637%20L877%2C709%20L801%2C637%20L801%2C815%20L629%2C815%20Z%22%2F%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M1155%2C425%20L1433%2C425%20A130%2C130%200%200%201%201563%2C555%20L1563%2C585%20A130%2C130%200%200%201%201433%2C715%20L1327%2C715%20L1327%2C815%20L1155%2C815%20Z%20M1327%2C540%20L1383%2C540%20Q1391%2C540%201391%2C548%20L1391%2C599%20Q1391%2C607%201383%2C607%20L1327%2C607%20Z%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22191%20425%201372%20390%22%3E%3Cpath%20d%3D%22M221%2C425%20L487%2C425%20A112%2C112%200%200%201%20599%2C537%20L599%2C563%20A112%2C112%200%200%201%20487%2C675%20L349%2C675%20L349%2C703%20L500%2C703%20L569%2C815%20L191%2C815%20L191%2C677%20A112%2C112%200%200%201%20303%2C565%20L441%2C565%20L441%2C537%20L290%2C537%20Z%22%2F%3E%3Cpath%20d%3D%22M629%2C425%20L815%2C425%20L877%2C493%20L939%2C425%20L1125%2C425%20L1125%2C815%20L953%2C815%20L953%2C637%20L877%2C709%20L801%2C637%20L801%2C815%20L629%2C815%20Z%22%2F%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M1155%2C425%20L1433%2C425%20A130%2C130%200%200%201%201563%2C555%20L1563%2C585%20A130%2C130%200%200%201%201433%2C715%20L1327%2C715%20L1327%2C815%20L1155%2C815%20Z%20M1327%2C540%20L1383%2C540%20Q1391%2C540%201391%2C548%20L1391%2C599%20Q1391%2C607%201383%2C607%20L1327%2C607%20Z%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;pointer-events:none}
+/* 2 · hero cartel de la noche */
+.hero-title{font-size:clamp(56px,11vw,168px);line-height:.88}
+.hero-tag{flex-direction:column;align-items:center;gap:0;line-height:.9;font-size:clamp(40px,8vw,84px)}
+.hero-tag .t-or{font:700 12px var(--f-mono);letter-spacing:.32em;color:var(--muted);background:none;-webkit-text-fill-color:currentColor;margin:.6em 0}
+.hero-tag-wrap::after{display:none}
+.hero .hero-next{background-image:var(--noise);background-color:rgba(18,18,16,.8);border:1px solid rgba(212,169,78,.3);border-radius:var(--r-md);box-shadow:inset 0 1px 0 var(--hair-top);padding:18px;width:min(520px,100%)}
+.hero .hero-next::before{content:"PRÓXIMO COMBATE";font:700 12px var(--f-mono);letter-spacing:.24em;color:var(--gold)}
+.hero-next .fx-cd{font-variant-numeric:tabular-nums}
+.hero .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:720px;margin:36px auto 0;border-block:1px solid rgba(212,169,78,.25)}
+.hero .hero-stat{background:none!important;border:0;border-left:1px solid var(--hair);border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;min-height:0;padding:16px 8px;box-shadow:none}
+.hero .hero-stat:first-child{border-left:0}
+.hero .hero-stat::before{display:none}
+.hero .hero-stat:hover{transform:none;box-shadow:none}
+.hero .hero-stat span{font-family:var(--f-mono);font-weight:400}
+@media (min-width:900px){
+.hero-content{max-width:1080px;text-align:left}
+.hero .hero-logo{margin-left:0}
+.hero-tag{align-items:flex-start}
+.hero-tag .t-hunted{margin-left:.6em}
+.hero-cta{justify-content:flex-start;margin-left:0}
+.hero .hero-next{margin-left:0}
+.hero .hero-stats{margin-left:0}
+}
+<style id="2mp-v2b">
+/* ===== 2MP v2 · mejoras 6-12 ===== */
+/* 6 · spotlight border en cartelera */
+.fx-card:not(.champ)::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(242,214,138,.6),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .25s var(--e-out);pointer-events:none}
+.fx-card.spar::after{background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(159,243,234,.65),transparent 70%)}
+.fx-card:hover::after{opacity:1}
+.fx-paused .fx-card::after{display:none}
+/* 7 · foil solo para campeonato y rango imperator */
+.fx-card.champ::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ang,0deg),#ffd95e,#fff4be,#ffb3d1,#9fe3ff,#d4b3ff,#ffd95e);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.9}
+.fx-card.champ:hover::after{animation:foilSpin 6s linear infinite}
+@keyframes foilSpin{to{--ang:360deg}}
+.fx-paused .fx-card.champ::after{animation:none!important}
+.member-card.rank-imperator::after{background:conic-gradient(from var(--ang,0deg),#ffd95e,#fff4be,#ffb3d1,#9fe3ff,#d4b3ff,#ffd95e)!important}
+/* 8 · rankings */
+.rank-tab.active{box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+.rank-row.rank-1,.rank-row.rank-2,.rank-row.rank-3{box-shadow:inset 0 0 0 3px var(--void),inset 0 0 0 4px rgba(212,169,78,.22)}
+.rank-row.rank-1{box-shadow:inset 0 0 0 3px var(--void),inset 0 0 0 4px rgba(242,214,138,.4),0 4px 24px -8px rgba(212,169,78,.3)}
+/* 9 · predator: trono */
+.predator-section{background:radial-gradient(ellipse 70% 60% at 20% 15%,rgba(168,85,247,.16),transparent 60%),linear-gradient(160deg,var(--void-2),var(--void))}
+.predator-section.pv-live::after{background:conic-gradient(from var(--ang,0deg),transparent 0 55%,rgba(168,85,247,.4) 70%,rgba(232,213,255,.95) 85%,transparent 100%);animation:pvTravel 8s linear infinite}
+@keyframes pvTravel{to{--ang:360deg}}
+.fx-paused .predator-section::after{animation:none!important}
+.pred-card[data-pos="1"]{transform:scale(1.04);box-shadow:0 30px 50px -28px rgba(0,0,0,.9),0 0 40px -14px rgba(168,85,247,.5)}
+.pred-card[data-pos="1"]:hover{transform:translateY(-6px) scale(1.04)}
+@keyframes pvEnter{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){.predator-section{animation:pvEnter cubic-bezier(.16,1,.3,1) both;animation-timeline:view();animation-range:entry 0% entry 80%}}
+/* 10 · roster bento por rareza */
+.member-card.rank-raw{background-image:var(--noise)}
+.member-card.rank-centurio{border-color:rgba(212,169,78,.45);box-shadow:inset 0 1px 0 rgba(255,243,196,.14)}
+@media (min-width:760px){#rosterGrid{grid-auto-flow:dense}
+#rosterGrid .member-card.rank-imperator,#rosterGrid .member-card.rank-apex{grid-column:span 2;grid-row:span 2;justify-content:center}
+#rosterGrid .member-card.rank-imperator .mc-av,#rosterGrid .member-card.rank-apex .mc-av{--ms:120px}}
+/* 11 · invitados y calendario como instrumentos */
+.guests-bar{height:14px;border-radius:0;background:var(--s-inset);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 4px),transparent calc(10% - 4px) 10%);mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 4px),transparent calc(10% - 4px) 10%)}
+.guests-bar-fill{transition:width .6s linear(0,.45,.95,1.06,.99,1)}
+.cal-day.act[data-n="1"]{background:rgba(212,169,78,.09)}
+.cal-day.act[data-n="2"]{background:rgba(212,169,78,.18)}
+.cal-day.act[data-n="3"]{background:rgba(212,169,78,.3)}
+.cal-day.act[data-n="4"]{background:rgba(212,169,78,.44);border-color:rgba(242,214,138,.7)}
+/* 12 · scrollytelling del hero */
+@keyframes heroOut{to{opacity:0;transform:translateY(-8vh) scale(.94)}}
+@supports (animation-timeline:view()){
+.hero-content{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:8vh 80vh}
+@media (min-width:900px) and (min-height:780px){.hero{min-height:135svh;overflow:clip;justify-content:flex-start;padding-top:calc(var(--nav-h) + 6svh)}.hero-content{position:sticky;top:12svh}}}
+@media (prefers-reduced-motion:reduce){.hero-content,.predator-section{animation:none!important}}
+.fx-paused .hero-content,.fx-paused .predator-section{animation:none!important}
+</style>
 </head>
 <body><a class="skip-link" href="#contenido">Saltar al contenido</a><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="mdDefs"><linearGradient id="g-bronce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c67f45"/><stop offset="1" stop-color="#b06a38"/></linearGradient><linearGradient id="g-plata" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0ccd6"/><stop offset="1" stop-color="#a8b5c0"/></linearGradient><linearGradient id="g-oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d6d"><animate attributeName="stop-color" values="#ff4d6d;#ffd93d;#6bcf7f;#4d96ff;#c77dff;#ff4d6d" dur="4s" repeatCount="indefinite"/></stop><stop offset=".5" stop-color="#ffd93d"><animate attributeName="stop-color" values="#ffd93d;#6bcf7f;#4d96ff;#c77dff;#ff4d6d;#ffd93d" dur="4s" repeatCount="indefinite"/></stop><stop offset="1" stop-color="#4d96ff"><animate attributeName="stop-color" values="#4d96ff;#c77dff;#ff4d6d;#ffd93d;#6bcf7f;#4d96ff" dur="4s" repeatCount="indefinite"/></stop></linearGradient><linearGradient id="g-morada" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d4ff"/><stop offset=".35" stop-color="#c07df5"/><stop offset=".65" stop-color="#7a2bb8"/><stop offset="1" stop-color="#d9a6ff"/></linearGradient><linearGradient id="g-oro-holo" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24" spreadMethod="repeat"><stop offset="0" stop-color="#f4b92c"/><stop offset=".16" stop-color="#ffd95e"/><stop offset=".28" stop-color="#fff4be"/><stop offset=".4" stop-color="#ffb3d1"/><stop offset=".52" stop-color="#9fe3ff"/><stop offset=".64" stop-color="#d4b3ff"/><stop offset=".78" stop-color="#ffd95e"/><stop offset="1" stop-color="#f4b92c"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="24 24" dur="3.4s" repeatCount="indefinite"/></linearGradient></defs></svg>
 
@@ -1679,7 +1783,7 @@ html:not(.fx-paused) .d9[open] .d9-st{animation:d9S .25s ease-out .15s both}}
 <header class="hero" id="top">
   <div class="hero-grain" aria-hidden="true"></div>
   <div class="hero-content">
-    <svg class="logo-svg hero-logo" aria-hidden="true"><use href="#sym-2mp"/></svg>
+    <div class="hero-logo" aria-hidden="true"><div class="plate" id="plate"><svg class="logo-svg pl-shadow"><use href="#sym-2mp"/></svg><svg class="logo-svg pl-face"><defs><linearGradient id="plGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".3" stop-color="#e9c872"/><stop offset=".55" stop-color="#d4a94e"/><stop offset=".8" stop-color="#a67f2f"/><stop offset="1" stop-color="#7a5a1f"/></linearGradient></defs><use href="#sym-2mp"/></svg><span class="pl-sheen"></span></div></div>
     <h1 class="hero-title">Sé el <em>estándar</em>.</h1>
     <div class="hero-tag-wrap"><p class="hero-tag" aria-label="Hunt or be Hunted"><span class="t-hunt">Hunt</span><span class="t-or">or be</span><span class="t-hunted">Hunted</span></p></div>
     <a class="hero-next" id="heroNext" href="#cartelera" hidden></a>
@@ -2238,7 +2342,7 @@ function renderActivity(){
   const y=_calV.getFullYear(),m=_calV.getMonth(),n=new Date(y,m+1,0).getDate(),lead=(_calV.getDay()+6)%7;
   let cells='<div class="cal-day blank" aria-hidden="true"></div>'.repeat(lead);
   for(let k=1;k<=n;k++){const t=new Date(y,m,k).getTime(),c=byDay[t]||0,u=upDay[t]||0,q=spDay[t]||0;
-    cells+=`<div class="cal-day ${c?"act":""} ${u?"up":""} ${q?"sp":""} ${t===today?"today":""}" ${q?`data-sp="${q}"`:""}><span>${k}</span>${u?`<i class="cal-x" aria-hidden="true">⚔${u>1?u:""}</i>`:""}${c?`<em>${c}</em>`:""}</div>`;}
+    cells+=`<div class="cal-day ${c?"act":""} ${u?"up":""} ${q?"sp":""} ${t===today?"today":""}" ${q?`data-sp="${q}"`:""} data-n="${Math.min(c||0,4)}"><span>${k}</span>${u?`<i class="cal-x" aria-hidden="true">⚔${u>1?u:""}</i>`:""}${c?`<em>${c}</em>`:""}</div>`;}
   const label=_calV.toLocaleDateString("es",{month:"long",year:"numeric"}).toUpperCase();
   s.innerHTML=`<div class="heatmap-section"><div class="cal-one">
   <div class="cal-head cal-nav"><button type="button" class="cal-arr" data-cal="-1" aria-label="Mes anterior" ${_calV<=minM?"disabled":""}>‹</button><div class="cal-month" aria-live="polite">${label}</div><button type="button" class="cal-arr" data-cal="1" aria-label="Mes siguiente" ${_calV>=maxM?"disabled":""}>›</button></div>
@@ -3438,6 +3542,20 @@ $("#footYear").textContent = new Date().getFullYear();
     else if(!e.shiftKey&&(cur===z||!inside)){e.preventDefault();a.focus();}
   });
 })();
+</script>
+<script id="plate-js">
+(function(){var p=document.getElementById("plate"),h=document.getElementById("top");if(!p||!h)return;
+var R=document.documentElement,rm=matchMedia("(prefers-reduced-motion:reduce)"),fine=matchMedia("(pointer:fine)").matches,raf=0,ptr=false;
+function set(a,b,c){p.style.setProperty("--rx",a.toFixed(2)+"deg");p.style.setProperty("--ry",b.toFixed(2)+"deg");p.style.setProperty("--sx",c.toFixed(3));}
+function off(){return R.classList.contains("fx-paused")||rm.matches;}
+function sc(){raf=0;if(off()||ptr)return;var t=Math.min(1,Math.max(0,scrollY/(h.offsetHeight||1)));set(t*6,(t-.4)*10,.15+.8*t);}
+addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(sc);},{passive:true});
+if(fine){h.addEventListener("pointermove",function(e){if(off())return;ptr=true;var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;set(-y*8,x*12,.15+.8*(x+.5));});
+h.addEventListener("pointerleave",function(){ptr=false;sc();});}
+sc();})();
+</script>
+<script id="spot-js">
+document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".fx-card");if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px");},{passive:true});
 </script>
 </body>
 </html>

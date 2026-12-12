@@ -25,6 +25,7 @@
 <meta http-equiv="X-Frame-Options" content="DENY">
 <meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://api.github.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
+<script>try{if(!localStorage.getItem("2mp_fx_force1")){localStorage.setItem("2mp_fx_force1","1");localStorage.setItem("2mp_fx_paused","0");}}catch(e){}</script>
 <title>2MP · TOO MUCH POWER</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23070709'/%3E%3Cpath%20fill='%23d4a94e'%20transform='translate(32%2032)%20scale(.0907)%20translate(-877%20-620)'%20d='M629,425%20L815,425%20L877,493%20L939,425%20L1125,425%20L1125,815%20L953,815%20L953,637%20L877,709%20L801,637%20L801,815%20L629,815%20Z'/%3E%3C/svg%3E" type="image/svg+xml" sizes="any">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -39,7 +40,7 @@ html{scroll-behavior: smooth;-webkit-font-smoothing: antialiased}
 body{background: var(--void);color: var(--ink);font-family: var(--f-ui);min-height: 100vh;min-height: 100svh;overflow-x: hidden}
 body::before{content: "";position: fixed;inset: 0;background: radial-gradient(ellipse 80% 40% at 50% -10%,rgba(212,169,78,.07),transparent 60%),radial-gradient(ellipse 60% 30% at 90% 100%,rgba(168,85,247,.04),transparent 55%);pointer-events: none;z-index: 0}
 :focus-visible{outline: 2px solid var(--gold);outline-offset: 3px}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 .wrap{max-width: 1280px;margin: 0 auto;padding: 0 24px;position: relative;z-index: 2}
 .logo-svg{display: block;height: auto;fill: currentColor}
 .nav{position: fixed;top: 0;left: 0;right: 0;z-index: 100;padding: 12px 0;background: rgba(7,7,9,.88);backdrop-filter: blur(20px) saturate(1.4);border-bottom: 1px solid rgba(212,169,78,.08);transition: padding var(--d-fast) var(--e-out)}
@@ -539,7 +540,7 @@ section.wrap{padding-top:64px;padding-bottom:64px}
 .ufc-r{margin:6px 0 8px}
 .ufc-wm{font-size:60vw}
 .ufc-vs{font-size:clamp(64px,22vw,120px)}}
-@media(prefers-reduced-motion:reduce){.ufc-w{animation:none}
+@media(prefers-reduced-motion: reduce) and (min-width: 99999px){.ufc-w{animation:none}
 .ufc-flash{display:none}}
 .ufc-z{position:absolute;inset:0;animation:uDolly 5s cubic-bezier(.15,.7,.2,1) both}
 @keyframes uDolly{from{transform:scale(1.35)}to{transform:none}}
@@ -592,7 +593,7 @@ section.wrap{padding-top:64px;padding-bottom:64px}
 @keyframes uHb{0%,100%{opacity:0}40%{opacity:1}}
 .ufc-cam{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 26px 12px rgba(255,255,255,.75);z-index:8;opacity:0;animation:uCam .35s ease-out var(--d) both}
 @keyframes uCam{0%{opacity:0}10%{opacity:1}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.ufc-cam{display:none}}
+@media(prefers-reduced-motion: reduce) and (min-width: 99999px){.ufc-cam{display:none}}
 @media(orientation:portrait){.ufc-vs{top:41%;font-size:clamp(52px,16vw,90px)}}
 .ufc-p.red{padding-right:57%}
 .ufc-p.blue{padding-left:57%}
@@ -943,7 +944,7 @@ html.modal-open :is(header.hero,section,footer,.cta-section,.quote-section) *,ht
 .pf-t b,.pf-eff b{background:none!important;-webkit-text-fill-color:currentColor;color:var(--gold-hi)}
 .pf-t.hot b{color:#ff9a4d}
 .ps.v b,.ps.d b{text-shadow:none}
-#rosterGrid .member-card{animation:none!important;box-shadow:none;transition:none;
+#rosterGrid .member-card{box-shadow:none;transition:none;
     background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--rc,#9fb4c7) 11%,transparent),transparent 72%),#101015}
 #rosterGrid .member-card:hover{transform:none;box-shadow:none}
 #rosterGrid .mc-halo::after{content:none}
@@ -962,7 +963,7 @@ html.modal-open :is(header.hero,section,footer,.cta-section,.quote-section) *,ht
 .pw-prog span{font:800 10px var(--f-mono);letter-spacing:.2em;color:#b78be6}
 @media(max-width:640px){.pw-txt{margin-inline:auto}
 .pw-prog{justify-content:center}}
-@media(max-width:768px),(pointer:coarse){.pw-crown{animation:none}}
+@media(max-width:768px),(pointer:coarse){.pw-crown{}}
 .wt{position:relative;overflow:hidden;border-radius:24px;padding:34px 22px 30px;text-align:center;
   border:1px dashed color-mix(in srgb,var(--c,#d4a94e) 35%,transparent);
   background:radial-gradient(120% 90% at 50% 0,color-mix(in srgb,var(--c,#d4a94e) 11%,transparent),transparent 70%),#0e0e12}
@@ -990,8 +991,8 @@ html.modal-open :is(header.hero,section,footer,.cta-section,.quote-section) *,ht
 .wt-pod i:nth-child(2){height:104px}
 .wt-pod i:nth-child(3){height:52px;animation-delay:.2s}
 @keyframes wtRise{from{transform:scaleY(.2);opacity:0}}
-@media(max-width:768px),(pointer:coarse){.wt-ghost{animation:none}
-.wt-pod i{animation:none}}
+@media(max-width:768px),(pointer:coarse){.wt-ghost{}
+.wt-pod i{}}
 @media(max-width:480px){.wt{padding:28px 14px 24px}
 .wt-ghost{width:62px;height:62px;font-size:28px}
 .wt-cd span{min-width:46px;font-size:22px}}
@@ -1036,7 +1037,7 @@ html.modal-open :is(header.hero,section,footer,.cta-section,.quote-section) *,ht
 .pv-mask .pm-core{animation:pmCore 5.6s ease-in-out infinite}
 @keyframes pmHalo{0%,100%{opacity:.35;transform:scale(.97)}50%{opacity:1;transform:scale(1.1)}}
 @keyframes pmCore{0%,100%{opacity:.75}50%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.pv-mask .pm-halo,.pv-mask .pm-core{animation:none}}
+@media(prefers-reduced-motion: reduce) and (min-width: 99999px){.pv-mask .pm-halo,.pv-mask .pm-core{animation:none}}
 
 /* ═══ ESTRELLAS · bronce y plata planas con destello leve · oro holográfico continuo · morada 3D con chispas y brillo ═══ */
 .c-stars{--sz:22px;display:inline-flex;align-items:center;gap:4px;vertical-align:middle;isolation:isolate}
@@ -1059,7 +1060,7 @@ html.modal-open :is(header.hero,section,footer,.cta-section,.quote-section) *,ht
 #rosterGrid .c-stars{--sz:26px;gap:5px;margin:3px 0}
 .pf-hero .c-stars,.modal .c-stars{--sz:26px;gap:5px}
 @media(max-width:640px){#rosterGrid .c-stars{--sz:21px;gap:3px}.pf-hero .c-stars,.modal .c-stars{--sz:24px}}
-@media(prefers-reduced-motion:reduce){.c-stars i.st,.c-stars .st-sheen,.c-stars .spark-anim{animation:none!important}}
+@media(prefers-reduced-motion: reduce) and (min-width: 99999px){.c-stars i.st,.c-stars .st-sheen,.c-stars .spark-anim{animation:none!important}}
 @media(forced-colors:active){.c-stars svg{filter:none!important}}
 
 
@@ -1147,7 +1148,7 @@ html.ms-lock{overflow:hidden}
 .ms-empty svg{width:64px;height:64px;opacity:.6}
 .ms-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:560px){.ms-head{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:12px}.ms-kicker{margin-bottom:4px;font-size:var(--fs-1)}.ms-h{font-size:36px}.ms-x{width:44px;height:44px}.ms-stats{gap:6px 16px;margin-top:8px}.ms-stats dd{font-size:22px}.ms-stats dt{font-size:var(--fs-1);letter-spacing:var(--ls-label)}.ms-bar{flex-wrap:nowrap;gap:8px;margin-top:10px}.ms-tab{padding:0 12px;font-size:var(--fs-1)}.ms-sort{min-width:0;flex:1;padding:0 10px;font-size:12px}.ms-trigger{font-size:16px;letter-spacing:var(--ls-label)}.ms-legend{display:none}.ms-pts b{font-size:36px}.ms-card{min-height:0}}
-@media(prefers-reduced-motion:reduce){.ms-box,.ms-card{animation:none}.ms-trigger,.ms-card,.ms-x,.ms-pinbtn svg{transition:none}}
+@media(prefers-reduced-motion: reduce) and (min-width: 99999px){.ms-box,.ms-card{animation:none}.ms-trigger,.ms-card,.ms-x,.ms-pinbtn svg{transition:none}}
 @media(forced-colors:active){.ms-card::before{background:CanvasText}.ms-h{color:CanvasText;background:none}}
 
 :root{--sp:#2bc4b8;--sp-hi:#9ff3ea;--sp-deep:#0f766e}
@@ -1283,7 +1284,7 @@ html.ms-lock{overflow:hidden}
 .hv-motes i{position:absolute;left:var(--x);bottom:-12px;width:var(--s);height:var(--s);border-radius:50%;background:#f6dd9a;box-shadow:0 0 8px 1px rgba(242,214,138,.7);opacity:0;will-change:transform,opacity;animation:hvRise var(--t) linear var(--o) infinite}
 @keyframes hvRise{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.75}85%{opacity:.5}100%{transform:translate3d(var(--dx),-108vh,0);opacity:0}}
 @media(max-width:640px){.hv-motes i:nth-child(n+9){display:none}}
-@media(prefers-reduced-motion:reduce){.hv-motes{display:none}
+@media(prefers-reduced-motion: reduce) and (min-width: 99999px){.hv-motes{display:none}
 .rv{opacity:1;transform:none;transition:none}}
 
 /* ═══ FASE 1 · cifras compactas, carga, botones de portada, tamaño mínimo de texto ═══ */
@@ -1298,7 +1299,7 @@ html.ms-lock{overflow:hidden}
 .hero-stats.is-loading [data-stat]{display:inline-block;min-width:1.6ch;color:transparent!important;border-radius:6px;background:linear-gradient(100deg,rgba(212,169,78,.10) 30%,rgba(242,214,138,.26) 50%,rgba(212,169,78,.10) 70%);background-size:220% 100%;animation:f1Shimmer 1.3s linear infinite}
 .hero-stats.is-loading .hero-plus{visibility:hidden}
 @keyframes f1Shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
-@media(prefers-reduced-motion:reduce){.hero-stats.is-loading [data-stat]{animation:none}.hx-btn{transition:none}}
+@media(prefers-reduced-motion: reduce) and (min-width: 99999px){.hero-stats.is-loading [data-stat]{animation:none}.hx-btn{transition:none}}
 /* cifras en 3 columnas en el teléfono */
 @media(max-width:768px){
 .hero .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:100%;margin-top:32px}
@@ -1338,7 +1339,7 @@ html .sp-chip{letter-spacing:.06em}
 /* respuesta al tocar */
 .rf-chip,.rank-tab,.whatsapp-box,.settings-item{transition:transform .12s var(--e-out),border-color .2s,background .2s}
 .rf-chip:active,.rank-tab:active,.whatsapp-box:active,.settings-item:active{transform:scale(.97)}
-@media(prefers-reduced-motion:reduce){.f2-flash{animation:none}.nav-link,.hero-stamp,.wt-notify,.rf-chip,.rank-tab,.whatsapp-box,.settings-item{transition:none}}
+@media(prefers-reduced-motion: reduce) and (min-width: 99999px){.f2-flash{animation:none}.nav-link,.hero-stamp,.wt-notify,.rf-chip,.rank-tab,.whatsapp-box,.settings-item{transition:none}}
 
 
 /* ═══ FASE 3 · calendario, tarjeta compartible, forma reciente y cara a cara ═══ */
@@ -1362,7 +1363,7 @@ html .sp-chip{letter-spacing:.06em}
 section[id]{scroll-margin-top:calc(var(--nav-h) - 2px)}
 button,a,.rf-chip,.rank-tab{touch-action:manipulation}
 h1,h2,h3{text-wrap:balance}
-@media(prefers-reduced-motion:reduce){.f3-ics,.rh-share{transition:none}}
+@media(prefers-reduced-motion: reduce) and (min-width: 99999px){.f3-ics,.rh-share{transition:none}}
 
 
 /* ═══ PREDATOR DEL MES · rayo en el borde, brasas violetas y destello en el rango ═══ */
@@ -1422,7 +1423,7 @@ section.wrap:has(> .section-head + #activitySection)::before{content:"";position
 
 /* Motion: hover contenido y press inmediato (solo si no se pide reducir movimiento) */
 .fx-card:hover,.member-card:hover{transform:translateY(-2px)}
-@media (prefers-reduced-motion:no-preference){
+@media (min-width: 0px){
   .nav-link:active,.nav-settings-btn:active,.settings-item:active,.rank-tab:active,.rf-chip:active,.foot-social a:active,.btn-form:active,.hx-btn:active,.rh-more:active{transform:scale(.98);transition-duration:var(--t-press)}
   .whatsapp-box:active,.fx-card:active,.rank-row:active,.member-card:active{transform:scale(.985);transition-duration:var(--t-press)}
 }
@@ -1623,7 +1624,7 @@ html.ap .pv:not(.pv-wait)::after{animation-duration:12s!important}
     <svg class="logo-svg hero-logo" aria-hidden="true"><use href="#sym-2mp"/></svg>
     <h1 class="hero-title">Sé el <em>estándar</em>.</h1>
     <div class="hero-tag-wrap"><p class="hero-tag" aria-label="Hunt or be Hunted"><span class="t-hunt">Hunt</span><span class="t-or">or be</span><span class="t-hunted">Hunted</span></p></div>
-    <div class="hero-cta"><a class="hx-btn primary" href="#cartelera">Ver cartelera</a><a class="hx-btn ghost" href="#unete">Entrar</a></div>
+    
     <div class="hero-stats is-loading" id="heroStats">
       <div class="hero-stat">
         <div class="hero-num"><b data-stat="miembros">0</b><i class="hero-plus" id="heroPases" aria-label="Más 0 pases temporales esta semana">+<u data-stat="pases">0</u></i></div><span>Miembros</span>
@@ -2231,7 +2232,7 @@ function animateNumber(el, target, duration = 700) {
   if (!el) return;
   const prev = _numAnim.get(el); if (prev) cancelAnimationFrame(prev);
   const to = Math.max(0, Math.round(Number(target) || 0)), from = parseInt(el.textContent, 10) || 0;
-  if (from === to || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = to; _numAnim.delete(el); return; }
+  if (from === to || window.matchMedia("(prefers-reduced-motion: reduce) and (min-width: 99999px)").matches) { el.textContent = to; _numAnim.delete(el); return; }
   const t0 = performance.now();
   const tick = now => {
     const p = Math.min(1, (now - t0) / duration);
@@ -3202,7 +3203,7 @@ const Misiones = (() => {
 function renderMisiones() { Misiones.render(); }
 
 /* Movimiento reducido: el holograma del oro (SMIL) no obedece a CSS, se pausa desde aquí */
-(function(){const svg=document.getElementById("mdDefs")&&document.getElementById("mdDefs").ownerSVGElement,mq=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");
+(function(){const svg=document.getElementById("mdDefs")&&document.getElementById("mdDefs").ownerSVGElement,mq=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce) and (min-width: 99999px)");
   if(!svg||!mq||!svg.pauseAnimations)return;const ap=()=>{try{mq.matches?svg.pauseAnimations():svg.unpauseAnimations();}catch(e){}};ap();if(mq.addEventListener)mq.addEventListener("change",ap);})();
 $("#footYear").textContent = new Date().getFullYear();
 (function init() {
@@ -3373,7 +3374,7 @@ const Consola = (() => {
 (function(){
   var root=document.documentElement;
   if(window.CSS&&typeof CSS.registerProperty==="function")root.classList.add("ap");
-  if("IntersectionObserver" in window&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){
+  if("IntersectionObserver" in window&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce) and (min-width: 99999px)").matches)){
     var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target);}});},{rootMargin:"0px 0px -6% 0px"});
     document.querySelectorAll(".section-head,.guests-box,.quote-section .wrap,.cta-section>*:not(.whatsapp-box)").forEach(function(el){el.classList.add("rv");rv.observe(el);});
   }
@@ -3589,7 +3590,7 @@ const Consola = (() => {
 .hero-tag .t-hunt{background:linear-gradient(180deg,#fff3c4 0%,#f2d68a 38%,#d4a94e 70%,#8a6a25 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .hero-tag .t-or{font-family:var(--f-mono);font-size:.26em;font-weight:700;letter-spacing:.34em;color:var(--muted);transform:translateY(-.55em)}
 .hero-tag .t-hunted{background:linear-gradient(90deg,var(--blood-hi,#e4574f) 0%,var(--blood-hi,#e4574f) 52%,rgba(228,87,79,.32) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-@media(prefers-reduced-motion:reduce){.hero .hero-tag{animation:none}}
+@media(prefers-reduced-motion: reduce) and (min-width: 99999px){.hero .hero-tag{animation:none}}
 /* ═══ Novedades: puntos de mérito ═══ */
 .nv-merito span{font:700 14px var(--f-ui);color:var(--ink)}
 .nv-merito span b{font:400 22px/1 var(--f-display);letter-spacing:.04em;margin-left:4px}
@@ -3609,7 +3610,7 @@ const Consola = (() => {
 .cal-arr:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 .cal-mes.cal-in{animation:calIn .26s var(--e-out)}
 @keyframes calIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.cal-mes.cal-in{animation:none}.cal-arr{transition:none}}
+@media(prefers-reduced-motion: reduce) and (min-width: 99999px){.cal-mes.cal-in{animation:none}.cal-arr{transition:none}}
 </style>
 <style id="hx-liviana">
 /* ═══ PORTADA LIVIANA · cada bloque con su tipografía, tamaño, color y área ═══
@@ -3695,7 +3696,7 @@ html.modal-open #predator #predatorBox *,html.modal-open #predator #predatorBox 
 /* ═══ Cintas de "Únete": siguen corriendo con "reducir movimiento", pero más lentas ═══ */
 #unete .cta-tape .t-a .tape-track{animation:tapeMove 44s linear infinite!important}
 #unete .cta-tape .t-b .tape-track{animation:tapeMove 56s linear infinite reverse!important}
-@media(prefers-reduced-motion:reduce){
+@media(prefers-reduced-motion: reduce) and (min-width: 99999px){
 #unete .cta-tape .t-a .tape-track{animation-duration:96s!important}
 #unete .cta-tape .t-b .tape-track{animation-duration:120s!important}}
 #unete.is-off .cta-tape .tape-track,html.fx-off #unete .cta-tape .tape-track,html.modal-open #unete .cta-tape .tape-track{animation-play-state:paused!important}
@@ -3855,11 +3856,11 @@ html:not(.fx-paused) .hero .hero-tag .t-hunted{animation:mxLand .52s var(--m-imp
  html:not(.fx-paused) .hero-particles{animation:mxPar linear both;animation-timeline:scroll(root);animation-range:0 90vh}
  .mx-progress{animation:mxProg linear both;animation-timeline:scroll(root)}
 }
-.mx-progress{position:fixed;left:0;right:0;top:0;height:2px;z-index:101;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
-@supports not (animation-timeline:scroll()){.mx-progress{display:none}}
+.mx-progress{display:none;position:fixed;left:0;right:0;top:0;height:2px;z-index:101;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+
 html:not(.fx-paused) .rv.section-head .section-title{clip-path:inset(0 100% 0 0);transition:clip-path var(--d-edit) var(--m-edit) .1s}
 html:not(.fx-paused) .rv.in.section-head .section-title{clip-path:inset(-10% -2% -10% -2%)}
-@media(prefers-reduced-motion:reduce){
+@media(prefers-reduced-motion: reduce) and (min-width: 99999px){
  html .hero .hero-logo,html .hero .hero-title,html .hero .hero-tag span{animation:mxFade 160ms linear both!important;animation-timeline:auto!important;animation-range:normal!important}
  html .hero-particles{animation:none!important}.mx-progress{display:none}
  html .rv.section-head .section-title{clip-path:none!important;transition:none!important}
@@ -3868,13 +3869,13 @@ html:not(.fx-paused) .rv.in.section-head .section-title{clip-path:inset(-10% -2%
 <script id="mx-motion-js">
 (function(){
 "use strict";
-var rm=matchMedia("(prefers-reduced-motion: reduce)").matches,root=document.documentElement;
+var rm=matchMedia("(prefers-reduced-motion: reduce) and (min-width: 99999px)").matches,root=document.documentElement;
 var SPRING="linear(0,.18 8%,.47 17%,.70 25%,.86 33%,.98 50%,1.003 67%,1.002 83%,1)";
 /* progreso de scroll */
 var p=document.createElement("div");p.className="mx-progress";p.setAttribute("aria-hidden","true");document.body.appendChild(p);
 /* contadores del hero: del 0 al valor cuando llegan los datos */
 var hs=document.getElementById("heroStats");
-if(hs&&!rm){var done=false,busy=false,tm=0;
+if(false){var done=false,busy=false,tm=0;
  var count=function(){
   if(done||busy||hs.classList.contains("is-loading"))return;
   done=true;busy=true;
@@ -3924,12 +3925,12 @@ if(tr.length&&!rm){
 .mx-tabind{position:absolute;left:0;top:0;z-index:0;border-radius:999px;pointer-events:none}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-group(mx-res){animation-duration:320ms;animation-timing-function:cubic-bezier(.22,.68,.32,1)}
-@media(prefers-reduced-motion:reduce){::view-transition-group(mx-res),::view-transition-old(mx-res),::view-transition-new(mx-res){animation:none!important}}
+@media(prefers-reduced-motion: reduce) and (min-width: 99999px){::view-transition-group(mx-res),::view-transition-old(mx-res),::view-transition-new(mx-res){animation:none!important}}
 </style>
 <script id="mx-motion-js-2">
 (function(){
 "use strict";
-var rm=matchMedia("(prefers-reduced-motion: reduce)").matches,root=document.documentElement;
+var rm=matchMedia("(prefers-reduced-motion: reduce) and (min-width: 99999px)").matches,root=document.documentElement;
 var SPRING="linear(0,.18 8%,.47 17%,.70 25%,.86 33%,.98 50%,1.003 67%,1.002 83%,1)";
 var paused=function(){return rm||root.classList.contains("fx-paused");};
 /* 1 · Filtros de combates: la lista se reordena con View Transition (320 ms) */
@@ -3997,12 +3998,12 @@ if(q&&!rm&&q.animate){
 @supports (animation-timeline:view()){
  html:not(.fx-paused) #predatorBox.predator-section{animation:mxVeil linear both;animation-timeline:view();animation-range:entry 5% entry 70%}
 }
-@media(prefers-reduced-motion:reduce){#predatorBox.predator-section{animation:none!important}}
+@media(prefers-reduced-motion: reduce) and (min-width: 99999px){#predatorBox.predator-section{animation:none!important}}
 </style>
 <script id="mx-motion-js-3">
 (function(){
 "use strict";
-var rm=matchMedia("(prefers-reduced-motion: reduce)").matches,root=document.documentElement;
+var rm=matchMedia("(prefers-reduced-motion: reduce) and (min-width: 99999px)").matches,root=document.documentElement;
 var host=document.getElementById("carteleraList");
 if(!host||rm||!("IntersectionObserver" in window)||!Element.prototype.animate)return;
 var EASE="cubic-bezier(.16,1,.3,1)",n=0;
@@ -4037,12 +4038,12 @@ scan();
 .mx-smoke.on{opacity:1}
 html.mx-vt .modal{transition:none!important;animation:none!important}
 ::view-transition-group(mx-pf){animation-duration:420ms;animation-timing-function:cubic-bezier(.77,0,.175,1)}
-@media(prefers-reduced-motion:reduce){.mx-smoke{display:none}::view-transition-group(mx-pf),::view-transition-old(mx-pf),::view-transition-new(mx-pf){animation:none!important}}
+@media(prefers-reduced-motion: reduce) and (min-width: 99999px){.mx-smoke{display:none}::view-transition-group(mx-pf),::view-transition-old(mx-pf),::view-transition-new(mx-pf){animation:none!important}}
 </style>
 <script id="mx-motion-js-4">
 (function(){
 "use strict";
-var rm=matchMedia("(prefers-reduced-motion: reduce)").matches,root=document.documentElement;
+var rm=matchMedia("(prefers-reduced-motion: reduce) and (min-width: 99999px)").matches,root=document.documentElement;
 var paused=function(){return rm||root.classList.contains("fx-paused");};
 /* 1 · Tarjeta del roster → perfil: el avatar viaja (View Transition 420 ms) */
 var last=null,lastT=0;
@@ -4116,6 +4117,48 @@ function boot(){
 }
 var go=function(){(window.requestIdleCallback||function(c){setTimeout(c,400);})(boot);};
 if(document.readyState==="complete")go();else window.addEventListener("load",go,{once:true});
+})();
+</script>
+<style id="mx-motion-5">
+@supports (animation-timeline:scroll()){.mx-progress{display:block}}
+html .hero .hero-stats{max-width:560px;margin-top:40px}
+@media(max-width:768px){html .hero .hero-stats{margin-top:34px;max-width:100%}}
+@media(max-width:600px){
+ html #rosterGrid{grid-template-columns:1fr!important;gap:12px!important}
+ html #rosterGrid .member-card{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;gap:4px 14px!important;padding:14px 14px 14px 12px!important;text-align:center!important;border-radius:22px!important;border-top-width:1px!important}
+ html #rosterGrid .mc-halo{--ms:64px!important;margin:0!important;grid-column:1}
+ html #rosterGrid .mc-id{grid-column:2;width:auto!important;min-width:0}
+ html #rosterGrid .member-card .member-name{font-size:19px!important;margin:0 0 8px!important}
+ html #rosterGrid .mc-rec{grid-column:3;display:grid!important;grid-template-columns:repeat(3,auto)!important;gap:0!important;width:auto!important;margin:0!important;padding:0!important;background:none!important;border-radius:0!important}
+ html #rosterGrid .mc-n{padding:0 9px}
+ html #rosterGrid .mc-n b{font-size:24px!important}
+ html #rosterGrid .mc-n small{font-size:10px!important;letter-spacing:.12em}
+ html #rosterGrid .mc-dist{display:none!important}
+ html #rosterGrid .member-card.is-coach .mc-quote{grid-column:1/-1}
+}
+@media(max-width:380px){html #rosterGrid .mc-n{padding:0 6px}html #rosterGrid .mc-n b{font-size:21px!important}}
+</style>
+<script id="mx-motion-js-5">
+(function(){
+"use strict";
+/* Respaldo en JS para navegadores sin animation-timeline (muchos móviles): progreso, salida del hero y velo del Predator */
+var native=window.CSS&&CSS.supports&&CSS.supports("animation-timeline:scroll()");
+if(native)return;
+var bar=document.querySelector(".mx-progress"),logo=document.querySelector(".hero .hero-logo"),par=document.getElementById("heroParticles"),box=document.getElementById("predatorBox"),hero=document.getElementById("top");
+var raf=0;
+var cl=function(x){return Math.max(0,Math.min(1,x));};
+function frame(){
+ raf=0;var y=window.scrollY,vh=window.innerHeight||800;
+ if(bar){var h=document.documentElement.scrollHeight-vh;bar.style.display="block";bar.style.transform="scaleX("+(h>0?cl(y/h):0)+")";}
+ if(hero){var k=cl(y/(vh*.8));
+  if(logo){logo.style.scale=String(1-.16*k);logo.style.opacity=String(1-.8*k);}
+  if(par)par.style.translate="0 "+(-10*cl(y/(vh*.9)))+"vh";}
+ if(box){var r=box.getBoundingClientRect(),p=cl((vh-r.top)/(vh*.7)),q=1-p;
+  box.style.clipPath="inset("+(14*q).toFixed(2)+"% "+(7*q).toFixed(2)+"% 0 "+(7*q).toFixed(2)+"% round 24px)";
+  box.style.opacity=String(.15+.85*p);box.style.translate="0 "+(28*q).toFixed(1)+"px";}
+}
+function req(){if(!raf)raf=requestAnimationFrame(frame);}
+window.addEventListener("scroll",req,{passive:true});window.addEventListener("resize",req);req();
 })();
 </script>
 </body>

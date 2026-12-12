@@ -3935,5 +3935,103 @@ function buscar(){q(".section-title,.quote-text,.fx-card,.rank-row,.rh,#rosterGr
 buscar();new MutationObserver(buscar).observe(document.getElementById("contenido"),{childList:true,subtree:true});
 })();
 </script>
+<nav class="hx-dock" aria-label="Accesos"><i></i><a href="#cartelera">Cartelera</a><a href="#rankings">Rankings</a><a href="#roster">Roster</a><a href="#unete">Entrar</a></nav>
+<style id="hx-movil">
+.hx-dock{display:none}
+@media(max-width:900px){
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.hx-dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:90;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));background:rgba(14,14,18,.86);backdrop-filter:blur(16px);border-top:1px solid rgba(212,169,78,.25)}
+.hx-dock a{min-height:48px;display:grid;place-items:center;font:700 11px var(--f-mono);color:var(--muted);text-decoration:none;text-transform:uppercase}
+.hx-dock a.on{color:var(--gold-hi)}
+.hx-dock i{position:absolute;top:-1px;left:0;width:25%;height:3px;background:var(--gold);opacity:0;transition:transform .28s cubic-bezier(.2,.9,.25,1),opacity .2s}
+html.co-open .hx-dock,html:has(.modal.show) .hx-dock{display:none}
+/* M2 */
+#rankTabs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+#rankTabs .rank-tab{flex:none;scroll-snap-align:start;min-height:44px}
+/* M3 */
+.pv.pv-wait{min-height:0!important;display:flex;flex-wrap:wrap;align-items:center;padding:14px!important;gap:8px}
+.pv.pv-wait .pv-ava{display:none}
+.pv.pv-wait h2{font-size:24px;margin:0}
+.wt{min-height:0!important;padding:16px!important}
+.wt>:not(.wt-tag):not(h3):not(h4):not(b):not(p){display:none!important}
+/* M4 */
+.rh{display:flex!important;flex-wrap:wrap;gap:6px;align-items:center}
+.rh time{order:0;flex:1;display:flex;gap:8px;align-items:center}
+.rh>button{order:0;min-height:44px}
+.rh .rh-s{flex:0 0 100%;flex-direction:row!important;text-align:left!important;order:2;box-shadow:none!important;padding:0 0 0 8px!important;border-left:3px solid transparent}
+.rh .rh-s.w{order:1;border-left-color:var(--victory)}
+.rh .rh-n,.rh .rh-n *{white-space:normal!important;overflow:visible!important}
+.rh .rh-vs{display:none}
+/* calendario sin desborde */
+.cal-one [class*=cal-]{min-width:0}.cal-one [class*=grid],.cal-one [class*=week],.cal-one [class*=days]{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px}.heatmap-section{padding:16px 10px}
+/* M5 */
+#rosterGrid{grid-template-columns:1fr!important;gap:8px}
+#rosterGrid .member-card:not(.is-coach){display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:10px 12px}
+#rosterGrid .member-card:not(.is-coach) .mc-halo{zoom:.66;margin:0}
+#rosterGrid .member-card:not(.is-coach) .mc-rk{justify-content:flex-start;flex-wrap:wrap}
+#rosterGrid .member-card:not(.is-coach) .mc-rec{display:flex;gap:8px;margin:0;padding:0;background:none;border:0}
+#rosterGrid .member-card:not(.is-coach) .mc-rec>*{padding:0;border:0;min-width:0}
+#rosterGrid .mc-dist{display:none}
+#rosterGrid .member-card:not(.is-coach) :is(.mc-id,.member-name){text-align:left}
+#rosterGrid .hx-no{display:none!important}
+/* M6 */
+#profileModal{align-items:flex-end!important;padding:0!important}
+#profileModal .modal-box{width:100%!important;max-width:100%!important;max-height:88svh;overflow-y:auto;overscroll-behavior:contain;margin:0;border-radius:22px 22px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+#profileModal.show .modal-box{animation:hoja .32s cubic-bezier(.2,1.1,.3,1)}
+#profileModal .modal-box::before{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--muted);margin:0 auto 10px}
+/* M8 */
+.pv .pv-head{background:radial-gradient(160px circle at var(--mx,50%) var(--my,-80%),rgba(233,213,255,.28),transparent 70%)}
+/* M9 */
+#waLink{display:flex;width:100%;justify-content:center;background:var(--gold);min-height:72px;transition:scale .12s}
+#waLink .whatsapp-info *{color:#1a1305}
+#waLink:active{scale:.97}
+}
+.hx-filtro{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}
+.hx-filtro button{flex:none;min-height:44px;padding:0 14px;background:var(--void-3);border:1px solid rgba(242,237,226,.12);color:var(--muted);font:700 11px var(--f-mono)}
+.hx-filtro button[aria-pressed="true"]{background:var(--gold);color:#1a1305}
+@keyframes hoja{from{transform:translateY(100%)}}
+html.fx-paused #profileModal .modal-box{animation:none}
+</style>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},A=function(s,c){return Array.from((c||document).querySelectorAll(s))};
+var R=document.documentElement,quieto=function(){return R.classList.contains("fx-paused")||matchMedia("(prefers-reduced-motion:reduce)").matches};
+/* M1 */
+var links=A(".hx-dock a"),ind=$(".hx-dock i"),tic=0;
+function dock(){tic=0;var on=-1;links.forEach(function(a,i){var s=$(a.getAttribute("href"));if(s&&s.getBoundingClientRect().top<innerHeight*.5)on=i});
+  links.forEach(function(a,i){a.classList.toggle("on",i===on)});ind.style.opacity=on<0?0:1;if(on>=0)ind.style.transform="translateX("+on*100+"%)"}
+addEventListener("scroll",function(){if(!tic)tic=requestAnimationFrame(dock)},{passive:true});
+/* M4 fecha una vez, M5 filtro por rango */
+var grid=$("#rosterGrid"),barra=document.createElement("div"),sel="TODOS";barra.className="hx-filtro";grid.before(barra);
+function rango(c){var e=c.querySelector(".member-rank");return e?e.textContent.trim():""}
+function filtrar(){A(".member-card",grid).forEach(function(c){c.classList.toggle("hx-no",sel!=="TODOS"&&rango(c)!==sel)});
+  A("button",barra).forEach(function(b){b.setAttribute("aria-pressed",b.textContent===sel)})}
+function pintar(){var rs=["TODOS"];A(".member-card",grid).forEach(function(c){var r=rango(c);if(r&&rs.indexOf(r)<0)rs.push(r)});
+  if(rs.indexOf(sel)<0)sel="TODOS";barra.textContent="";rs.forEach(function(r){var b=document.createElement("button");b.type="button";b.textContent=r;b.onclick=function(){sel=r;filtrar()};barra.appendChild(b)});filtrar()}
+function fechas(){var ant="";A("#resultadosList .rh time>span:first-child").forEach(function(e){var t=e.textContent;e.style.visibility=t===ant?"hidden":"";ant=t})}
+new MutationObserver(pintar).observe(grid,{childList:true});
+new MutationObserver(fechas).observe($("#resultadosList"),{childList:true});
+pintar();fechas();
+/* M5 transición de la insignia al perfil */
+var paso=false;
+document.addEventListener("click",function(e){
+  if(e.target.closest(".fx-card")&&navigator.vibrate&&!quieto())navigator.vibrate(30);
+  var c=e.target.closest("#rosterGrid .member-card");
+  if(!c||paso||!document.startViewTransition||quieto())return;
+  var h=c.querySelector(".mc-halo");if(!h)return;
+  e.stopPropagation();e.preventDefault();h.style.viewTransitionName="insignia";var d;
+  document.startViewTransition(function(){paso=true;c.click();paso=false;h.style.viewTransitionName="";
+    d=$("#profileContent [class*=av]");if(d)d.style.viewTransitionName="insignia"}).finished.finally(function(){if(d)d.style.viewTransitionName=""});
+},true);
+/* M6 cerrar arrastrando */
+var caja=$("#profileModal .modal-box"),y0=null,dy=0;
+caja.addEventListener("touchstart",function(e){y0=caja.scrollTop<=0?e.touches[0].clientY:null;dy=0},{passive:true});
+caja.addEventListener("touchmove",function(e){if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy>0){e.preventDefault();caja.style.translate="0 "+dy+"px"}},{passive:false});
+caja.addEventListener("touchend",function(){caja.style.translate="";if(dy>110)$("#profileModal .modal-close").click();y0=null;dy=0});
+/* M8 reflejo bajo el dedo */
+document.addEventListener("pointermove",function(e){var p=e.target.closest&&e.target.closest(".pv");if(!p||quieto())return;var h=p.querySelector(".pv-head");if(!h)return;var r=h.getBoundingClientRect();
+  h.style.setProperty("--mx",e.clientX-r.left+"px");h.style.setProperty("--my",e.clientY-r.top+"px")},{passive:true});
+})();
+</script>
 </body>
 </html>
